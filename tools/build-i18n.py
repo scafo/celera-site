@@ -20,6 +20,11 @@ EXTRA = {  # stringhe dinamiche del JavaScript non presenti nel codice HTML
  'de': dict(anno=' CHF pro Jahr', g=['Guten Morgen', 'Guten Tag', 'Guten Abend']),
 }
 TITLES = {'en': 'Celera CH: delivery notes & time tracking for Ticino SMEs', 'fr': 'Celera CH : bons de livraison et pointage pour PME tessinoises', 'de': 'Celera CH: Lieferscheine und Zeiterfassung für Tessiner KMU'}
+MANUAL = {
+ 'en': {'1 bollettino mandato in ufficio': '1 delivery note sent to the office', 'Bollettino 0148 pronto da fatturare': 'Delivery note 0148 ready to invoice', 'Rete tornata': 'Back online'},
+ 'fr': {'1 bollettino mandato in ufficio': '1 bon de livraison envoyé au bureau', 'Bollettino 0148 pronto da fatturare': 'Bon de livraison 0148 prêt à facturer', 'Rete tornata': 'Réseau rétabli'},
+ 'de': {'1 bollettino mandato in ufficio': '1 Lieferschein ans Büro gesendet', 'Bollettino 0148 pronto da fatturare': 'Lieferschein 0148 bereit zum Fakturieren', 'Rete tornata': 'Netz wieder da'},
+}
 def esc_js(t): return json.dumps(t)[1:-1]
 def esc_js_single(t): return json.dumps(t)[1:-1].replace("'", "\\'")
 def uni(t): return ''.join(c if ord(c) < 128 else '\\u%04x' % ord(c) for c in t)
@@ -39,6 +44,7 @@ def build(lang):
     for sid, key in ids.items():
         if key.startswith('__extra__'): continue
         raw2[key] = T[sid]
+    raw2.update(MANUAL[lang])
     # --- HEAD ---
     h = head.replace('<html lang="it-CH">', '<html lang="%s">' % L['ld'], 1)
     title = TITLES[lang]
