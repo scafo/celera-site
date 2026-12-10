@@ -21,6 +21,7 @@ EXTRA = {  # stringhe dinamiche del JavaScript non presenti nel codice HTML
  'de': dict(anno=' CHF pro Jahr', g=['Guten Morgen', 'Guten Tag', 'Guten Abend']),
  'gsw': dict(anno=' CHF im Jahr', g=['Guete Morge', 'Guete Namittag', 'Guete Abig']),
 }
+TITLES = {'en': 'Celera CH: delivery notes & time tracking for Ticino SMEs', 'fr': 'Celera CH : bons de livraison et pointage pour PME tessinoises', 'de': 'Celera CH: Lieferscheine und Zeiterfassung für Tessiner KMU', 'gsw': 'Celera CH: Lieferschiin und Zytärfassig für Tessiner KMU'}
 def esc_js(t): return json.dumps(t)[1:-1]
 def esc_js_single(t): return json.dumps(t)[1:-1].replace("'", "\\'")
 def uni(t): return ''.join(c if ord(c) < 128 else '\\u%04x' % ord(c) for c in t)
@@ -42,13 +43,14 @@ def build(lang):
         raw2[key] = T[sid]
     # --- HEAD ---
     h = head.replace('<html lang="it-CH">', '<html lang="%s">' % L['ld'], 1)
-    title = tr('Celera: software per PMI ticinesi, bollettini di consegna e timbrature dal telefono')
+    title = TITLES[lang]
     desc = tr('Celera è la suite in italiano per le PMI del Ticino: bollettini di consegna digitali, timbrature e rilevamento delle ore dal telefono, dati in Svizzera. Primo mese gratis, prenota una demo.')
     kw = tr('software bollettini di consegna, bollettino di consegna digitale, timbrature digitali, rilevamento presenze, registrazione ore di lavoro, app timbratura dipendenti, software PMI Ticino, gestionale PMI Ticino, software trasporti Ticino, software per autotrasportatori, digitalizzazione PMI, gestione ore e consegne, software svizzero dati in Svizzera, Lugano, Bellinzona, Locarno, Mendrisio, Chiasso, Celera')
     a = lambda t: html.escape(t, quote=True)
     h = re.sub(r'<title>.*?</title>', '<title>%s</title>' % html.escape(title), h, 1)
     h = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + a(desc), h, 1)
     h = re.sub(r'(<meta name="keywords" content=")[^"]*', lambda m: m.group(1) + a(kw), h, 1)
+    h = h.replace('og:site_name" content="Celera"','og:site_name" content="Celera CH"')
     h = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + a(title), h, 1)
     h = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + a(desc), h, 1)
     h = re.sub(r'(<meta name="twitter:title" content=")[^"]*', lambda m: m.group(1) + a(title), h, 1)
@@ -61,6 +63,7 @@ def build(lang):
     ld = json.loads(m.group(1))
     for o in ld:
         if o.get('inLanguage'): o['inLanguage'] = L['ld']
+        if o['@type'] in ('Organization', 'WebSite'): o['alternateName'] = ['Celera CH', 'celera.ch']
         if o['@type'] == 'SoftwareApplication': o['description'] = desc
         if o['@type'] == 'FAQPage':
             qs = [('Serve installare qualcosa?', 'No. Celera funziona dal browser e dal telefono, anche senza rete: i dati si sincronizzano appena torna il segnale.'),
