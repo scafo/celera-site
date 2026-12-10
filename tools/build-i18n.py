@@ -120,8 +120,8 @@ def build(lang):
         out.append(p)
     b = ''.join(out)
     # selettore lingua: etichetta corrente
-    b = b.replace('<span>IT</span></summary>', '<span>%s</span></summary>' % L['code'], 1)
     b = b.replace('aria-label="Lingua"', 'aria-label="%s"' % html.escape(T[str(by_it['Lingua'])]) if 'Lingua' in by_it else 'aria-label="Language"')
+    b = b.replace('hreflang="it" aria-current="true">', 'hreflang="it">', 1)
     b = b.replace('<a href="/%s/" hreflang="%s">' % (lang, lang), '<a href="/%s/" hreflang="%s" aria-current="true">' % (lang, lang), 1)
     return h + b
 
