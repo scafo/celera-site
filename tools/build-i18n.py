@@ -13,15 +13,13 @@ LANGS = {
  'en': dict(code='EN', locale='en_GB', intl='en-GB', ld='en', name='English'),
  'fr': dict(code='FR', locale='fr_CH', intl='fr-CH', ld='fr-CH', name='Français'),
  'de': dict(code='DE', locale='de_CH', intl='de-CH', ld='de-CH', name='Deutsch'),
- 'gsw': dict(code='CH-DE', locale='de_CH', intl='de-CH', ld='gsw', name='Schwiizerdütsch'),
 }
 EXTRA = {  # stringhe dinamiche del JavaScript non presenti nel codice HTML
  'en': dict(anno=' CHF per year', g=['Good morning', 'Good afternoon', 'Good evening']),
  'fr': dict(anno=' CHF par an', g=['Bonjour', 'Bon après-midi', 'Bonsoir']),
  'de': dict(anno=' CHF pro Jahr', g=['Guten Morgen', 'Guten Tag', 'Guten Abend']),
- 'gsw': dict(anno=' CHF im Jahr', g=['Guete Morge', 'Guete Namittag', 'Guete Abig']),
 }
-TITLES = {'en': 'Celera CH: delivery notes & time tracking for Ticino SMEs', 'fr': 'Celera CH : bons de livraison et pointage pour PME tessinoises', 'de': 'Celera CH: Lieferscheine und Zeiterfassung für Tessiner KMU', 'gsw': 'Celera CH: Lieferschiin und Zytärfassig für Tessiner KMU'}
+TITLES = {'en': 'Celera CH: delivery notes & time tracking for Ticino SMEs', 'fr': 'Celera CH : bons de livraison et pointage pour PME tessinoises', 'de': 'Celera CH: Lieferscheine und Zeiterfassung für Tessiner KMU'}
 def esc_js(t): return json.dumps(t)[1:-1]
 def esc_js_single(t): return json.dumps(t)[1:-1].replace("'", "\\'")
 def uni(t): return ''.join(c if ord(c) < 128 else '\\u%04x' % ord(c) for c in t)
