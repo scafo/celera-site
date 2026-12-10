@@ -530,8 +530,8 @@ addEventListener('resize',fit);addEventListener('load',fit);fit();
 })();
 </script><script>
 (function(){
-// Servizio che inoltra le richieste a info@celera.ch. In alternativa: backend/form-worker.js. Vuoto = invio non attivo.
-var ENDPOINT='https://formsubmit.co/ajax/info@celera.ch';
+// Vuoto = invio non attivo. Da impostare con l'indirizzo del Worker (backend/form-worker.js) dopo aver verificato il dominio di invio.
+var ENDPOINT='';
 var t0=Date.now();
 window.celeraSubmit=function(btn){
 var f=btn.closest('form'),st=f.querySelector('[data-w="formStatus"]');
